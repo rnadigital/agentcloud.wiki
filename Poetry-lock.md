@@ -1,1 +1,0 @@
-Poetry lock history in sub-pages. We're keeping them out of git history to avoid compatibility issues

@@ -41,3 +41,10 @@ The permissions metadata in `lib/permissions/metadata` defines not only the name
 
 The permission parents are also used in the `Permission.handleBody()` method, which takes a body (permissions form data), the current permission, and the permission object that is being edited. This means you don't need to write any logic for updating permissions or checking parent bits manually, as it is all self-contained in the Permission class. When submitting a permission editing form, always use `handleBody`.
 
+### Roles
+
+Roles are predefined sets of permissions. There are a few predefined roles such as ORG_OWNER and TEAM_OWNER that are used as the default permissions when an account is created and set in the permissions map. Users do not have a specific role. The roles shown in member lists on the org or team pages simply show which role matches the current permission of the user, else the users permission has been customised.
+
+### Querying by permissions
+
+You can query permissions by their bits with [mongodb bitwise operators](https://www.mongodb.com/docs/manual/reference/operator/query/#bitwise).

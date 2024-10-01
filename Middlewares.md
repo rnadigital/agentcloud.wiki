@@ -1,3 +1,5 @@
+### Middlewares and their use
+
 * `useSession` - Initialise session from cookie
 * `useSession` - Initialise session from jwt
 * `fetchSession` - Fetch the account from the database based on the session identifier
@@ -12,3 +14,15 @@
 * `checkResourceSlug` - Check if the :resourceSlug param (team id) is valid for the current user and set `matchingTeam` and `matchingOrg` locals
 * `checkResourceSlug` - Same thing but checks a query string
 * `setDefaultOrgAndTeam` - Set `matchingTeam` and `matchingOrg` locals based on the `currentTeam` from the session account.
+
+### Important locals
+
+Note: all of these are keys under `res.locals` e.g. `account` -> `res.locals.account`.
+
+`account` - The authed users account with some fields projected away set by `fetchSession`
+`stripe` - The `stripe` property from the account of the org owner in the current context, or the current account if not a route that has a team/org context  set by `checkSubscription`
+`data` - Temporary data that is passed to the page props by `getServerSideProps` in SSR'd pages, set in the controllers
+`limits` - Limits based on the current subscription and team/org context set by `checkSubscription`
+`matchingTeam` - Team of the current request context (note: `_id` prop is renamed to `id`)  set by `checkResourceSlug` and similar
+`matchingOrg` - Org of the current request context (note: `_id` prop is renamed to `id`) set by `checkResourceSlug` and similar
+`permissions` - Permissions of the user in the current request context, set by `setPermissions`

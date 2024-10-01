@@ -19,10 +19,10 @@
 
 Note: all of these are keys under `res.locals` e.g. `account` -> `res.locals.account`.
 
-`account` - The authed users account with some fields projected away set by `fetchSession`
-`stripe` - The `stripe` property from the account of the org owner in the current context, or the current account if not a route that has a team/org context  set by `checkSubscription`
-`data` - Temporary data that is passed to the page props by `getServerSideProps` in SSR'd pages, set in the controllers
-`limits` - Limits based on the current subscription and team/org context set by `checkSubscription`
-`matchingTeam` - Team of the current request context (note: `_id` prop is renamed to `id`)  set by `checkResourceSlug` and similar
-`matchingOrg` - Org of the current request context (note: `_id` prop is renamed to `id`) set by `checkResourceSlug` and similar
-`permissions` - Permissions of the user in the current request context, set by `setPermissions`
+* `account` - The authed users account with some fields projected away set by `fetchSession`
+* `stripe` - The `stripe` property from the account of the org owner in the current context, or the current account if not a route that has a team/org context  set by `checkSubscription`
+* `data` - Temporary data that is passed to the page props by `getServerSideProps` in SSR'd pages, set in the controllers
+* `limits` - Limits based on the current subscription and team/org context set by `checkSubscription`
+* `matchingTeam` - Team of the current request context (note: `_id` prop is renamed to `id`)  set by `checkResourceSlug` and similar
+* `matchingOrg` - Org of the current request context (note: `_id` prop is renamed to `id`) set by `checkResourceSlug` and similar
+* `permissions` - Permissions of the user in the current request context, set by `setPermissions`

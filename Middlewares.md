@@ -1,7 +1,7 @@
 ### Middlewares and their use
 
 * `useSession` - Initialise session from cookie
-* `useSession` - Initialise session from jwt
+* `useJWT` - Initialise session from jwt
 * `fetchSession` - Fetch the account from the database based on the session identifier
 * `checkSession` - Check that the users is logged in i.e the previous fetchSession returned a user
 * `onboardedMiddleware` - Check if the user set their role and/or default model credentials
